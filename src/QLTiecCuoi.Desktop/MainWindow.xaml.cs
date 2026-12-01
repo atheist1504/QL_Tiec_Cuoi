@@ -35,19 +35,72 @@ public partial class MainWindow : Window
         OpenQuote(null);
     }
 
-    private ChatWindow? _chat;
+    // Một khung chat duy nhất, chuyển qua lại giữa cửa sổ nổi và cạnh phải màn hình chính.
+    private ChatPanel? _chatPanel;
+    private ChatWindow? _chatWindow;
+    private double _dockedChatWidth = 420;
+
+    private ChatPanel GetChatPanel()
+    {
+        if (_chatPanel is not null) return _chatPanel;
+        _chatPanel = new ChatPanel(_api);
+        _chatPanel.DataChanged += async () => await ReloadAsync();
+        _chatPanel.UndockRequested += UndockChat;
+        _chatPanel.CloseRequested += HideDockedChat;
+        _chatPanel.DockRequested += DockChat;
+        return _chatPanel;
+    }
+
+    private bool IsChatDocked => ChatHost.Content is not null;
 
     private void Chat_Click(object sender, RoutedEventArgs e)
     {
-        if (_chat is { IsLoaded: true })
-        {
-            _chat.Activate();
-            return;
-        }
-        // Mở cạnh màn hình chính để vừa chat vừa nhìn lịch.
-        _chat = new ChatWindow(_api) { Owner = this, Left = Left + Width - 40, Top = Top };
-        _chat.DataChanged += async () => await ReloadAsync();
-        _chat.Show();
+        if (IsChatDocked) { _chatPanel!.FocusInput(); return; }
+        if (_chatWindow is not null) { _chatWindow.Activate(); return; }
+        ShowChatWindow();
+    }
+
+    /// <summary>Cửa sổ chat nổi luôn mở giữa màn hình chính để không bị che khuất.</summary>
+    private void ShowChatWindow()
+    {
+        var w = new ChatWindow(GetChatPanel()) { Owner = this };
+        w.DockRequested += DockChat;
+        w.Closed += (_, _) => { if (_chatWindow == w) _chatWindow = null; };
+        _chatWindow = w;
+        w.Show();
+    }
+
+    private void DockChat()
+    {
+        if (_chatWindow is null) return;
+        var w = _chatWindow;
+        _chatWindow = null;
+        var panel = w.DetachPanel();
+        w.Close();
+
+        panel.IsDocked = true;
+        ChatHost.Content = panel;
+        ChatColumn.MinWidth = 320;
+        ChatColumn.Width = new GridLength(_dockedChatWidth);
+        ChatSplitter.Visibility = Visibility.Visible;
+        panel.FocusInput();
+    }
+
+    private void HideDockedChat()
+    {
+        if (!IsChatDocked) return;
+        _dockedChatWidth = ChatColumn.ActualWidth;
+        ChatHost.Content = null;
+        ChatColumn.MinWidth = 0;
+        ChatColumn.Width = new GridLength(0);
+        ChatSplitter.Visibility = Visibility.Collapsed;
+    }
+
+    private void UndockChat()
+    {
+        if (!IsChatDocked) return;
+        HideDockedChat();
+        ShowChatWindow();
     }
 
     private void Report_Click(object sender, RoutedEventArgs e) =>
@@ -118,13 +171,14 @@ public partial class MainWindow : Window
                 <DataTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
                   <Button Tag="{Binding Cells[{{i}}]}" Content="{Binding Cells[{{i}}].Text}"
                           ToolTip="{Binding Cells[{{i}}].ToolTip}" Background="{Binding Cells[{{i}}].Background}"
-                          BorderThickness="0" Margin="2" Cursor="Hand" HorizontalContentAlignment="Left" Padding="8,0"/>
+                          BorderThickness="1" BorderBrush="Transparent" Margin="3" Cursor="Hand" HorizontalContentAlignment="Left" Padding="10,0"/>
                 </DataTemplate>
                 """);
             Grid.Columns.Add(new DataGridTemplateColumn
             {
                 Header = $"{_halls[i].Name} ({_halls[i].MaxTables} bàn)",
                 CellTemplate = template,
+                CellStyle = (Style)FindResource("FillCell"),
                 Width = new DataGridLength(1, DataGridLengthUnitType.Star),
                 MinWidth = 160,
             });

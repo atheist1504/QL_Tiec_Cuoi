@@ -5,7 +5,7 @@
         WindowStartupLocation="CenterOwner" FontSize="14">
     <DockPanel Margin="16">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <TextBlock x:Name="CodeText" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="CodeText" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}"/>
             <Border x:Name="StatusBadge" Margin="12,0,0,0" Padding="10,3" CornerRadius="10" VerticalAlignment="Center">
                 <TextBlock x:Name="StatusText" FontWeight="SemiBold"/>
             </Border>
@@ -20,30 +20,30 @@
             <Grid.RowDefinitions>
                 <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
             </Grid.RowDefinitions>
-            <TextBlock Text="Khách hàng" Foreground="Gray"/>
+            <TextBlock Text="Khách hàng" Foreground="{StaticResource MutedBrush}"/>
             <TextBlock x:Name="CustomerText" Grid.Column="1" TextWrapping="Wrap"/>
-            <TextBlock Grid.Column="2" Text="Giá trị hợp đồng" Foreground="Gray"/>
+            <TextBlock Grid.Column="2" Text="Giá trị hợp đồng" Foreground="{StaticResource MutedBrush}"/>
             <TextBlock x:Name="TotalText" Grid.Column="3" FontWeight="SemiBold"/>
-            <TextBlock Grid.Row="1" Text="Tiệc" Foreground="Gray" Margin="0,4,0,0"/>
+            <TextBlock Grid.Row="1" Text="Tiệc" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
             <TextBlock x:Name="EventText" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Margin="0,4,0,0"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="Cọc yêu cầu" Foreground="Gray" Margin="0,4,0,0"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Cọc yêu cầu" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
             <TextBlock x:Name="DepositText" Grid.Row="1" Grid.Column="3" Margin="0,4,0,0"/>
-            <TextBlock Grid.Row="2" Text="Địa chỉ" Foreground="Gray" Margin="0,4,0,0"/>
+            <TextBlock Grid.Row="2" Text="Địa chỉ" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
             <TextBlock x:Name="AddressText" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Margin="0,4,0,0"/>
-            <TextBlock Grid.Row="2" Grid.Column="2" Text="Đã thanh toán" Foreground="Gray" Margin="0,4,0,0"/>
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="Đã thanh toán" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
             <TextBlock x:Name="PaidText" Grid.Row="2" Grid.Column="3" Margin="0,4,0,0"/>
-            <TextBlock Grid.Row="3" Grid.Column="2" Text="Còn lại" Foreground="Gray" Margin="0,4,0,0"/>
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="Còn lại" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
             <TextBlock x:Name="RemainingText" Grid.Row="3" Grid.Column="3" Margin="0,4,0,0"/>
         </Grid>
 
-        <Border x:Name="HoldBanner" DockPanel.Dock="Top" Margin="0,12,0,0" Padding="10,6" CornerRadius="4" Background="#FFF1C9">
+        <Border x:Name="HoldBanner" DockPanel.Dock="Top" Margin="0,12,0,0" Padding="10,6" CornerRadius="4" Background="{StaticResource HeldBrush}">
             <TextBlock x:Name="HoldText" TextWrapping="Wrap"/>
         </Border>
 
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button x:Name="LiquidateButton" Content="Thanh lý sau tiệc" Padding="14,6" Margin="0,0,8,0" Click="Liquidate_Click"/>
             <Button Content="Xuất PDF hợp đồng" Padding="14,6" Click="Pdf_Click"/>
-            <Button x:Name="CancelButton" Content="Hủy hợp đồng" Padding="14,6" Margin="8,0,0,0" Click="Cancel_Click"/>
+            <Button x:Name="CancelButton" Style="{StaticResource Danger}" Content="Hủy hợp đồng" Padding="14,6" Margin="8,0,0,0" Click="Cancel_Click"/>
             <Button Content="Đóng" Padding="14,6" Margin="8,0,0,0" IsCancel="True"/>
         </StackPanel>
 
@@ -59,14 +59,14 @@
                     <TextBox x:Name="PayNoteBox" Width="170" Padding="3"/>
                 </StackPanel>
                 <DockPanel Margin="0,8,0,0">
-                    <Button x:Name="PayButton" DockPanel.Dock="Right" Content="Ghi nhận" Padding="16,4" Click="Pay_Click"/>
-                    <TextBlock x:Name="PayError" Foreground="#B00020" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <Button x:Name="PayButton" Style="{StaticResource Accent}" DockPanel.Dock="Right" Content="Ghi nhận" Padding="16,4" Click="Pay_Click"/>
+                    <TextBlock x:Name="PayError" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
                 </DockPanel>
             </StackPanel>
         </GroupBox>
 
         <DataGrid x:Name="PaymentsGrid" Margin="0,12,0,0" AutoGenerateColumns="False" IsReadOnly="True"
-                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEE" Background="White">
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Thời gian" Binding="{Binding When}" Width="140"/>
                 <DataGridTextColumn Header="Loại" Binding="{Binding Kind}" Width="110"/>

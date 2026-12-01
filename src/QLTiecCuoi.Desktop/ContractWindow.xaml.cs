@@ -31,12 +31,12 @@ public partial class ContractWindow : Window
         Title = $"Hợp đồng {c.Code}";
         CodeText.Text = $"Hợp đồng {c.Code}";
         StatusText.Text = Labels.Of(c.Status);
-        StatusBadge.Background = Brush(c.Status switch
+        StatusBadge.Background = c.Status switch
         {
-            ContractStatus.AwaitingDeposit => "#FFF1C9",
-            ContractStatus.Deposited => "#E3F4E6",
-            _ => "#EEEEEE",
-        });
+            ContractStatus.AwaitingDeposit => Palette.Held,
+            ContractStatus.Deposited => Palette.Free,
+            _ => Palette.Neutral,
+        };
 
         CustomerText.Text = $"{c.CustomerName} · {c.CustomerPhone}" + (c.CustomerIdNumber is null ? "" : $" · CCCD {c.CustomerIdNumber}");
         AddressText.Text = c.CustomerAddress ?? "(chưa có)";
@@ -49,7 +49,7 @@ public partial class ContractWindow : Window
         if (c.Liquidation is { } l)
         {
             HoldBanner.Visibility = Visibility.Visible;
-            HoldBanner.Background = Brush(c.Remaining > 0 ? "#FFF1C9" : "#E3F4E6");
+            HoldBanner.Background = c.Remaining > 0 ? Palette.Held : Palette.Free;
             var tail = c.Remaining switch
             {
                 > 0 => $"Khách còn phải trả {Labels.Money(c.Remaining)}.",
@@ -65,7 +65,7 @@ public partial class ContractWindow : Window
         }
         else if (c.Status == ContractStatus.AwaitingDeposit)
         {
-            HoldBanner.Background = Brush("#FFF1C9");
+            HoldBanner.Background = Palette.Held;
             var need = Math.Max(0, c.DepositRequired - c.Paid);
             HoldBanner.Visibility = Visibility.Visible;
             HoldText.Text = c.HoldExpiresAt is { } exp
@@ -156,5 +156,4 @@ public partial class ContractWindow : Window
     private async void Pdf_Click(object sender, RoutedEventArgs e) =>
         await PdfSaver.SaveAndOpenAsync(this, $"{_c.Code}.pdf", () => _api.ContractPdfAsync(_c.Id));
 
-    private static SolidColorBrush Brush(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
 }

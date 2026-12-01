@@ -4,7 +4,7 @@
         Title="Giữ sảnh cho khách" SizeToContent="Height" Width="440"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="14">
     <StackPanel Margin="20">
-        <TextBlock x:Name="SlotText" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,16"/>
+        <TextBlock x:Name="SlotText" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource GoldBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
 
         <TextBlock Text="Tên khách hàng *"/>
         <TextBox x:Name="NameBox" Margin="0,4,0,12" Padding="4"/>
@@ -19,10 +19,10 @@
         <TextBox x:Name="NoteBox" Margin="0,4,0,12" Padding="4" Height="60"
                  TextWrapping="Wrap" AcceptsReturn="True"/>
 
-        <TextBlock x:Name="ErrorText" Foreground="#B00020" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="SaveButton" Content="Giữ sảnh" Padding="16,4" IsDefault="True" Click="Save_Click"/>
+            <Button x:Name="SaveButton" Style="{StaticResource Accent}" Content="Giữ sảnh" Padding="16,4" IsDefault="True" Click="Save_Click"/>
             <Button Content="Đóng" Padding="16,4" Margin="8,0,0,0" IsCancel="True"/>
         </StackPanel>
     </StackPanel>

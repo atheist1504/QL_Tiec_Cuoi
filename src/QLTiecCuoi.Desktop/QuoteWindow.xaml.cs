@@ -151,10 +151,10 @@ public partial class QuoteWindow : Window
         var perGuest = Math.Round(q.Total / (q.Tables * 10) / 1000m) * 1000m;
         (SlotText.Text, SlotBanner.Background) = q.SlotStatus switch
         {
-            SlotStatus.Available => ($"Sảnh còn trống ngày {q.Date:dd/MM/yyyy}. Khoảng {Labels.Money(perGuest)}/khách.", Brush("#E3F4E6")),
-            SlotStatus.Held when _bookingId is not null => ($"Sảnh đang được giữ cho khách này. Khoảng {Labels.Money(perGuest)}/khách.", Brush("#E3F4E6")),
-            SlotStatus.Held => ("Lưu ý: sảnh này đang có khách khác giữ chỗ vào ngày, ca đã chọn.", Brush("#FFF1C9")),
-            _ => ("Lưu ý: sảnh này đã có khách đặt cọc vào ngày, ca đã chọn.", Brush("#F8D7DA")),
+            SlotStatus.Available => ($"Sảnh còn trống ngày {q.Date:dd/MM/yyyy}. Khoảng {Labels.Money(perGuest)}/khách.", Palette.Free),
+            SlotStatus.Held when _bookingId is not null => ($"Sảnh đang được giữ cho khách này. Khoảng {Labels.Money(perGuest)}/khách.", Palette.Free),
+            SlotStatus.Held => ("Lưu ý: sảnh này đang có khách khác giữ chỗ vào ngày, ca đã chọn.", Palette.Held),
+            _ => ("Lưu ý: sảnh này đã có khách đặt cọc vào ngày, ca đã chọn.", Palette.Deposited),
         };
     }
 
@@ -184,5 +184,4 @@ public partial class QuoteWindow : Window
         base.OnClosing(e);
     }
 
-    private static SolidColorBrush Brush(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
 }

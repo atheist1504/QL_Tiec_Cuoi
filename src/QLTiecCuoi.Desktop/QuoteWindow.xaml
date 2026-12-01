@@ -13,7 +13,7 @@
         <!-- Cột trái: thông tin tiệc, thực đơn, dịch vụ -->
         <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <TextBlock Text="Thông tin tiệc" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <TextBlock Text="Thông tin tiệc" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,8"/>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110"/>
@@ -36,13 +36,13 @@
                     <TextBox x:Name="TablesBox" Grid.Row="5" Grid.Column="1" Margin="0,3" Padding="3"/>
                 </Grid>
 
-                <TextBlock Text="Thực đơn (giá mỗi bàn 10 khách)" FontSize="17" FontWeight="SemiBold" Margin="0,16,0,4"/>
+                <TextBlock Text="Thực đơn (giá mỗi bàn 10 khách)" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" Margin="0,16,0,4"/>
                 <ItemsControl x:Name="MenuList">
                     <ItemsControl.GroupStyle>
                         <GroupStyle>
                             <GroupStyle.HeaderTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#555" Margin="0,8,0,2"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,2"/>
                                 </DataTemplate>
                             </GroupStyle.HeaderTemplate>
                         </GroupStyle>
@@ -54,7 +54,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <TextBlock Text="Dịch vụ" FontSize="17" FontWeight="SemiBold" Margin="0,16,0,4"/>
+                <TextBlock Text="Dịch vụ" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" Margin="0,16,0,4"/>
                 <ItemsControl x:Name="ServiceList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -74,13 +74,13 @@
 
         <!-- Cột phải: xem trước báo giá -->
         <DockPanel Grid.Column="2">
-            <TextBlock DockPanel.Dock="Top" Text="Xem trước báo giá" FontSize="17" FontWeight="SemiBold"/>
-            <Border x:Name="SlotBanner" DockPanel.Dock="Top" Margin="0,8" Padding="10,6" CornerRadius="4" Background="#F3F3F3">
+            <TextBlock DockPanel.Dock="Top" Text="Xem trước báo giá" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}"/>
+            <Border x:Name="SlotBanner" DockPanel.Dock="Top" Margin="0,8" Padding="10,6" CornerRadius="4" Background="{StaticResource NeutralBrush}">
                 <TextBlock x:Name="SlotText" TextWrapping="Wrap"/>
             </Border>
 
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                <Button x:Name="SaveButton" Content="Lưu báo giá" Padding="18,6" Click="Save_Click" IsEnabled="False"/>
+                <Button x:Name="SaveButton" Style="{StaticResource Accent}" Content="Lưu báo giá" Padding="18,6" Click="Save_Click" IsEnabled="False"/>
                 <Button Content="Đóng" Padding="18,6" Margin="8,0,0,0" IsCancel="True"/>
             </StackPanel>
 
@@ -97,13 +97,13 @@
                 <TextBlock x:Name="VatLabel" Grid.Row="1" Text="VAT" HorizontalAlignment="Right" Margin="0,2,16,2"/>
                 <TextBlock x:Name="VatText" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right"/>
                 <TextBlock Grid.Row="2" Text="TỔNG CỘNG" FontWeight="Bold" FontSize="18" HorizontalAlignment="Right" Margin="0,4,16,0"/>
-                <TextBlock x:Name="TotalText" Grid.Row="2" Grid.Column="1" FontWeight="Bold" FontSize="18" HorizontalAlignment="Right" Margin="0,4,0,0"/>
+                <TextBlock x:Name="TotalText" Grid.Row="2" Grid.Column="1" FontWeight="Bold" FontSize="18" Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Right" Margin="0,4,0,0"/>
             </Grid>
 
-            <TextBlock x:Name="ErrorText" DockPanel.Dock="Bottom" Foreground="#B00020" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <TextBlock x:Name="ErrorText" DockPanel.Dock="Bottom" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
 
             <DataGrid x:Name="LinesGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEE" Background="White" BorderBrush="#DDD">
+                      GridLinesVisibility="Horizontal">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nhóm" Binding="{Binding Group}" Width="90"/>
                     <DataGridTextColumn Header="Hạng mục" Binding="{Binding Name}" Width="*"/>

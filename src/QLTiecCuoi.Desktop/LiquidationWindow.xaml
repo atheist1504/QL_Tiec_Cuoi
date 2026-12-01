@@ -12,13 +12,13 @@
 
         <!-- Nhập số liệu thực tế -->
         <DockPanel Grid.Column="0">
-            <TextBlock x:Name="HeaderText" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
-            <TextBlock x:Name="InfoText" DockPanel.Dock="Top" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,12"/>
+            <TextBlock x:Name="HeaderText" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="InfoText" DockPanel.Dock="Top" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                 <TextBlock Text="Số bàn thực tế *" VerticalAlignment="Center" Width="130"/>
                 <TextBox x:Name="TablesBox" Width="80" Padding="3" TextAlignment="Right"/>
-                <TextBlock x:Name="TablesHint" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="Gray"/>
+                <TextBlock x:Name="TablesHint" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{StaticResource MutedBrush}"/>
             </StackPanel>
 
             <TextBlock DockPanel.Dock="Top" Text="Khoản phát sinh (thêm đồ uống, phụ thu...)" FontWeight="SemiBold" Margin="0,16,0,4"/>
@@ -26,7 +26,7 @@
             <TextBox x:Name="NoteBox" DockPanel.Dock="Bottom" Height="50" Padding="3" TextWrapping="Wrap" AcceptsReturn="True"
                      Margin="0,0,0,0"/>
             <DataGrid x:Name="ExtrasGrid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True"
-                      HeadersVisibility="Column" Background="White" CellEditEnding="ExtrasGrid_CellEditEnding">
+                      HeadersVisibility="Column" CellEditEnding="ExtrasGrid_CellEditEnding">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nội dung" Binding="{Binding Description}" Width="*"/>
                     <DataGridTextColumn Header="Số tiền (đ)" Binding="{Binding Amount}" Width="130"/>
@@ -36,17 +36,17 @@
 
         <!-- Kết quả quyết toán -->
         <DockPanel Grid.Column="2">
-            <TextBlock DockPanel.Dock="Top" Text="Quyết toán" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock DockPanel.Dock="Top" Text="Quyết toán" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}"/>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                <Button x:Name="ConfirmButton" Content="Xác nhận thanh lý" Padding="16,6" IsEnabled="False" Click="Confirm_Click"/>
+                <Button x:Name="ConfirmButton" Style="{StaticResource Accent}" Content="Xác nhận thanh lý" Padding="16,6" IsEnabled="False" Click="Confirm_Click"/>
                 <Button Content="Đóng" Padding="16,6" Margin="8,0,0,0" IsCancel="True"/>
             </StackPanel>
-            <TextBlock x:Name="ErrorText" DockPanel.Dock="Bottom" Foreground="#B00020" TextWrapping="Wrap" Margin="0,8,0,0"/>
-            <Border DockPanel.Dock="Bottom" x:Name="ResultBanner" Margin="0,8,0,0" Padding="10,8" CornerRadius="4" Background="#F3F3F3">
+            <TextBlock x:Name="ErrorText" DockPanel.Dock="Bottom" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <Border DockPanel.Dock="Bottom" x:Name="ResultBanner" Margin="0,8,0,0" Padding="10,8" CornerRadius="4" Background="{StaticResource NeutralBrush}">
                 <TextBlock x:Name="ResultText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
             </Border>
             <DataGrid x:Name="BreakdownGrid" Margin="0,8,0,0" AutoGenerateColumns="False" IsReadOnly="True"
-                      HeadersVisibility="None" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEE" Background="White">
+                      HeadersVisibility="None" GridLinesVisibility="Horizontal">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding Label}" Width="*">
                         <DataGridTextColumn.ElementStyle>

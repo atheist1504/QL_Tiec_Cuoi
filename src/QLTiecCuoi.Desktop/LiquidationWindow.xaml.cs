@@ -118,12 +118,12 @@ public partial class LiquidationWindow : Window
         if (r.Remaining >= 0)
         {
             ResultText.Text = $"Khách cần thanh toán thêm: {Labels.Money(r.Remaining)}";
-            ResultBanner.Background = Brush("#FFF1C9");
+            ResultBanner.Background = Palette.Held;
         }
         else
         {
             ResultText.Text = $"Nhà hàng hoàn lại khách: {Labels.Money(-r.Remaining)}";
-            ResultBanner.Background = Brush("#E3F4E6");
+            ResultBanner.Background = Palette.Free;
         }
     }
 
@@ -153,5 +153,4 @@ public partial class LiquidationWindow : Window
         _ => Labels.Money(0),
     };
 
-    private static SolidColorBrush Brush(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
 }

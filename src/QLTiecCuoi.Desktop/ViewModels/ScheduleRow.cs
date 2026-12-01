@@ -21,10 +21,6 @@ public class ScheduleRow
 
 public class SlotCell(SlotDto slot)
 {
-    private static readonly Brush Free = Frozen("#E3F4E6");
-    private static readonly Brush Held = Frozen("#FFF1C9");
-    private static readonly Brush Deposited = Frozen("#F8D7DA");
-
     public SlotDto Slot { get; } = slot;
 
     public string Text => Slot.Status switch
@@ -45,15 +41,8 @@ public class SlotCell(SlotDto slot)
 
     public Brush Background => Slot.Status switch
     {
-        SlotStatus.Available => Free,
-        SlotStatus.Held => Held,
-        _ => Deposited,
+        SlotStatus.Available => Palette.Free,
+        SlotStatus.Held => Palette.Held,
+        _ => Palette.Deposited,
     };
-
-    private static Brush Frozen(string hex)
-    {
-        var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
-        b.Freeze();
-        return b;
-    }
 }
